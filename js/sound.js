@@ -9,7 +9,7 @@ export function unlockSound() {
   const Audio = window.AudioContext ?? window.webkitAudioContext;
   if (!enabled || !Audio) return;
   ctx ??= new Audio();
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 
 function bell(freq, delay = 0, length = 0.5, volume = 0.12, type = 'sine') {
