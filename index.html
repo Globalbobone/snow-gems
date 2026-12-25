@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f2036">
+  <meta name="description" content="Новогодняя игра три в ряд: 31 уровень, по одному на каждый день декабря">
+  <title>Снежные самоцветы</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main id="calendar" class="screen">
+    <header class="masthead">
+      <div class="tools">
+        <button class="tool" data-action="help" aria-label="Как играть"></button>
+        <button class="tool" data-action="sound" aria-label="Звук"></button>
+      </div>
+      <h1>Снежные самоцветы</h1>
+      <p id="countdown"></p>
+    </header>
+    <button id="continue" class="primary"></button>
+    <ol id="days" aria-label="Уровни по дням декабря"></ol>
+    <p id="total"></p>
+    <noscript>Для игры нужен включённый JavaScript.</noscript>
+  </main>
+
+  <main id="game" class="screen" hidden>
+    <header class="panel">
+      <button class="tool" data-action="back" aria-label="К календарю"></button>
+      <h2 id="title"></h2>
+      <button class="tool" data-action="sound" aria-label="Звук"></button>
+      <div class="sheet">
+        <div class="moves"><strong id="moves"></strong><span id="moves-word"></span></div>
+        <ul id="goals" aria-label="Цели"></ul>
+        <div class="score">
+          <span id="score">0</span>
+          <span id="stars" aria-hidden="true"></span>
+        </div>
+      </div>
+    </header>
+    <div id="board" tabindex="0" role="application" aria-label="Игровое поле. Стрелки двигают курсор, Enter выбирает камень"></div>
+    <footer>
+      <p id="tip" role="status"></p>
+      <div class="boosters">
+        <button id="hammer" class="booster"></button>
+        <button id="shuffle" class="booster"></button>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
